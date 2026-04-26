@@ -31,7 +31,9 @@ def preprocess_text(text, stop_words):
     """
     # TODO: Call nlp(text), iterate tokens, skip token.is_punct and
     #       token.is_space, lowercase token.text, drop stop words
-    pass
+    nlps = nlp(text)
+    tokens = [token.text.lower() for token in nlps if not token.is_punct and not token.is_space and token.text.lower() not in stop_words]
+    return tokens
 
 
 def extract_linguistic_annotations(text):
@@ -45,7 +47,8 @@ def extract_linguistic_annotations(text):
         token. Use spaCy's .text, .pos_, and .dep_ attributes.
     """
     # TODO: Process text with spaCy and build annotation tuples
-    pass
+    nlps = nlp(text)
+    return [(token.text, token.pos_, token.dep_) for token in nlps]
 
 
 def extract_entities(text):
@@ -60,7 +63,8 @@ def extract_entities(text):
         and .label_ attributes.
     """
     # TODO: Process text with spaCy and extract entity tuples
-    pass
+    nlps = nlp(text)
+    return [(entity.text, entity.label_) for entity in nlps.ents]
 
 
 if __name__ == "__main__":
